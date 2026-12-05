@@ -1,0 +1,1 @@
+$p="C:\Users\tajpr\AppData\CodingProjects\nexus\src\pages\labs\projectile-motion.tsx"; $lines = Get-Content -LiteralPath $p; $lines[0..370] | Set-Content -LiteralPath $p -Encoding UTF8; Write-Output "Done"

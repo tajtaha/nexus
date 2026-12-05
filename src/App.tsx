@@ -5,19 +5,20 @@ import Layout from "@/components/Layout";
 import HomePage from "@/pages/home/HomePage";
 import KnowledgeHubPage from "@/pages/knowledge/KnowledgeHubPage";
 import TopicDetailPage from "@/pages/knowledge/TopicDetailPage";
+import LabsPage from "@/pages/labs/LabsPage";
+import ProjectileMotionPage from "@/pages/labs/projectile-motion";
+import ElectricFieldsPage from "@/pages/labs/electric-fields";
+import WaveInterferencePage from "@/pages/labs/wave-interference";
+import PhExplorerPage from "@/pages/labs/ph-explorer";
+import ExplorePage from "@/pages/explore/ExplorePage";
+import DiscoverPage from "@/pages/discover/DiscoverPage";
+import LearningPage from "@/pages/learning/LearningPage";
+import AboutPage from "@/pages/about/AboutPage";
+import SearchPage from "@/pages/search/SearchPage";
+import ContactPage from "@/pages/contact/ContactPage";
+import PrivacyPage from "@/pages/privacy/PrivacyPage";
+import TermsPage from "@/pages/terms/TermsPage";
 import PlaceholderPage from "@/pages/PlaceholderPage";
-
-const placeholderTitles: Record<string, { en: string; fa: string }> = {
-  "/labs": { en: "Virtual Labs", fa: "آزمایشگاه مجازی" },
-  "/explore": { en: "Explore", fa: "کاوش" },
-  "/discover": { en: "Discover", fa: "اکتشاف" },
-  "/learning": { en: "Learning Center", fa: "مرکز یادگیری" },
-  "/search": { en: "Search Results", fa: "نتایج جستجو" },
-  "/about": { en: "About", fa: "درباره ما" },
-  "/contact": { en: "Contact", fa: "تماس با ما" },
-  "/privacy": { en: "Privacy Policy", fa: "سیاست حریم خصوصی" },
-  "/terms": { en: "Terms of Service", fa: "شرایط استفاده" },
-};
 
 function AppRoutes() {
   const { lang } = useI18n();
@@ -27,13 +28,19 @@ function AppRoutes() {
         <Route path="/" element={<HomePage />} />
         <Route path="/knowledge" element={<KnowledgeHubPage />} />
         <Route path="/knowledge/:slug" element={<TopicDetailPage />} />
-        {Object.entries(placeholderTitles).map(([path, titles]) => (
-          <Route
-            key={path}
-            path={path}
-            element={<PlaceholderPage title={titles[lang]} />}
-          />
-        ))}
+        <Route path="/labs" element={<LabsPage />} />
+        <Route path="/labs/projectile-motion" element={<ProjectileMotionPage />} />
+        <Route path="/labs/electric-fields" element={<ElectricFieldsPage />} />
+        <Route path="/labs/wave-interference" element={<WaveInterferencePage />} />
+        <Route path="/labs/ph-explorer" element={<PhExplorerPage />} />
+        <Route path="/explore" element={<ExplorePage />} />
+        <Route path="/discover" element={<DiscoverPage />} />
+        <Route path="/learning" element={<LearningPage />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/search" element={<SearchPage />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="/privacy" element={<PrivacyPage />} />
+        <Route path="/terms" element={<TermsPage />} />
         <Route
           path="*"
           element={
