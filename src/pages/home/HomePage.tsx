@@ -11,6 +11,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
+import { DISCOVER_ARTICLES } from "@/data/discover";
 import heroImage from "@/assets/hero.png";
 
 const CURRENT_YEAR = new Date().getFullYear();
@@ -113,28 +114,7 @@ const DISCOVER_QUESTIONS = [
   { key: "home.discover.q4", href: "/discover" },
 ];
 
-const LATEST_DISCOVERIES = [
-  {
-    titleKey: "home.latest.d1.title",
-    excerptKey: "home.latest.d1.excerpt",
-    href: "/knowledge",
-  },
-  {
-    titleKey: "home.latest.d2.title",
-    excerptKey: "home.latest.d2.excerpt",
-    href: "/knowledge",
-  },
-  {
-    titleKey: "home.latest.d3.title",
-    excerptKey: "home.latest.d3.excerpt",
-    href: "/knowledge",
-  },
-  {
-    titleKey: "home.latest.d4.title",
-    excerptKey: "home.latest.d4.excerpt",
-    href: "/knowledge",
-  },
-];
+const LATEST_DISCOVERIES = DISCOVER_ARTICLES.slice(0, 4);
 
 export default function HomePage() {
   const { t } = useI18n();
@@ -202,9 +182,18 @@ export default function HomePage() {
 
         {/* Interactive Learning Preview */}
         <section className="mt-20 lg:mt-24">
-          <h2 className="text-heading text-2xl lg:text-3xl font-display text-ink-900 dark:text-ink-100 mb-10">
-            {t("home.preview.title")}
-          </h2>
+          <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <h2 className="text-heading text-2xl font-display text-ink-900 dark:text-ink-100 lg:text-3xl">
+              {t("home.preview.title")}
+            </h2>
+            <Link
+              to="/explore"
+              className="inline-flex items-center gap-1 text-sm font-semibold text-accent-600 transition-colors hover:text-accent-700 dark:text-accent-400 dark:hover:text-accent-300"
+            >
+              {t("home.explore.cta")}
+              <ArrowRight className="h-4 w-4 flip-rtl" aria-hidden="true" />
+            </Link>
+          </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {PREVIEW_ITEMS.map((item, i) => {
               const Icon = item.icon;
@@ -253,9 +242,18 @@ export default function HomePage() {
 
         {/* Discover */}
         <section className="mt-20 lg:mt-24">
-          <h2 className="text-heading text-2xl lg:text-3xl font-display text-ink-900 dark:text-ink-100 mb-10">
-            {t("home.discover.title")}
-          </h2>
+          <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <h2 className="text-heading text-2xl font-display text-ink-900 dark:text-ink-100 lg:text-3xl">
+              {t("home.discover.title")}
+            </h2>
+            <Link
+              to="/discover"
+              className="inline-flex items-center gap-1 text-sm font-semibold text-accent-600 transition-colors hover:text-accent-700 dark:text-accent-400 dark:hover:text-accent-300"
+            >
+              {t("home.discover.cta")}
+              <ArrowRight className="h-4 w-4 flip-rtl" aria-hidden="true" />
+            </Link>
+          </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {DISCOVER_QUESTIONS.map((q, i) => (
               <Link
@@ -282,21 +280,21 @@ export default function HomePage() {
             {t("home.latest.title")}
           </h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {LATEST_DISCOVERIES.map((d, i) => (
+            {LATEST_DISCOVERIES.map((d) => (
               <Link
-                key={i}
-                to={d.href}
+                key={d.id}
+                to={`/discover/${d.slug}`}
                 className="card p-6 hover:border-accent-300 dark:hover:border-accent-500 transition-colors"
               >
                 <h3 className="text-heading text-base font-display text-ink-900 dark:text-ink-100 mb-2">
-                  {t(d.titleKey)}
+                  {d.title}
                 </h3>
                 <p className="text-sm text-ink-500 dark:text-ink-400">
-                  {t(d.excerptKey)}
+                  {d.standfirst}
                 </p>
                 <div className="mt-4 flex items-center gap-1 text-xs text-accent-600 dark:text-accent-400">
-                  <ArrowRight className="w-3 h-3" aria-hidden="true" />
-                  <span>{t("knowledge.back")}</span>
+                  <ArrowRight className="w-3 h-3 flip-rtl" aria-hidden="true" />
+                  <span>{t("common.readMore")}</span>
                 </div>
               </Link>
             ))}

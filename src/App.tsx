@@ -11,7 +11,9 @@ import ElectricFieldsPage from "@/pages/labs/electric-fields";
 import WaveInterferencePage from "@/pages/labs/wave-interference";
 import PhExplorerPage from "@/pages/labs/ph-explorer";
 import ExplorePage from "@/pages/explore/ExplorePage";
+import VisualizationDetailPage from "@/pages/explore/VisualizationDetailPage";
 import DiscoverPage from "@/pages/discover/DiscoverPage";
+import ArticlePage from "@/pages/discover/ArticlePage";
 import LearningPage from "@/pages/learning/LearningPage";
 import AboutPage from "@/pages/about/AboutPage";
 import SearchPage from "@/pages/search/SearchPage";
@@ -34,7 +36,9 @@ function AppRoutes() {
         <Route path="/labs/wave-interference" element={<WaveInterferencePage />} />
         <Route path="/labs/ph-explorer" element={<PhExplorerPage />} />
         <Route path="/explore" element={<ExplorePage />} />
+        <Route path="/explore/:slug" element={<VisualizationDetailPage />} />
         <Route path="/discover" element={<DiscoverPage />} />
+        <Route path="/discover/:slug" element={<ArticlePage />} />
         <Route path="/learning" element={<LearningPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/search" element={<SearchPage />} />

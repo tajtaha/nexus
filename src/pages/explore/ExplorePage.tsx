@@ -1,69 +1,95 @@
-import { Link } from "react-router-dom";
-import { Microscope, Dna, Atom } from "lucide-react";
+import { useCallback, useMemo, useState } from "react";
+import {
+  EXPLORE_CATEGORIES,
+  EXPLORE_ITEMS,
+  matchesExploreQuery,
+} from "@/data/explore";
 import { useI18n } from "@/lib/i18n";
-
-const ITEMS = [
-  {
-    id: "atoms",
-    icon: Atom,
-    titleKey: "explore.atoms.title",
-    descKey: "explore.atoms.desc",
-  },
-  {
-    id: "dna",
-    icon: Dna,
-    titleKey: "explore.dna.title",
-    descKey: "explore.dna.desc",
-  },
-  {
-    id: "relativity",
-    icon: Atom,
-    titleKey: "explore.relativity.title",
-    descKey: "explore.relativity.desc",
-  },
-  {
-    id: "cells",
-    icon: Microscope,
-    titleKey: "explore.cells.title",
-    descKey: "explore.cells.desc",
-  },
-];
+import FilterBar from "@/components/shared/FilterBar";
+import VisualizationCard from "@/components/explore/VisualizationCard";
+import { EmptyPanel } from "@/components/shared/States";
 
 export default function ExplorePage() {
   const { t } = useI18n();
+  const [search, setSearch] = useState("");
+  const [category, setCategory] = useState("all");
+
+  const filtered = useMemo(() => {
+    return EXPLORE_ITEMS.filter(
+      (item) =>
+        (category === "all" || item.category === category) &&
+        matchesExploreQuery(item, search),
+    );
+  }, [category, search]);
+
+  const resetFilters = useCallback(() => {
+    setSearch("");
+    setCategory("all");
+  }, []);
+
+  const categoryOptions = useMemo(
+    () => [
+      { value: "all", label: t("explore.category.all") },
+      ...EXPLORE_CATEGORIES.map((option) => ({
+        value: option.value,
+        label: t(option.labelKey),
+      })),
+    ],
+    [t],
+  );
+
+  const resultNoun =
+    filtered.length === 1
+      ? t("explore.result.one")
+      : t("explore.result.many");
+
   return (
     <section className="py-20 lg:py-32">
       <div className="container-nexus">
-        <header className="mb-16">
-          <h1 className="text-heading text-3xl lg:text-4xl font-display text-ink-900 dark:text-ink-100 mb-4">
+        <header className="mb-10 max-w-3xl">
+          <p className="section-label mb-4">{t("nav.explore")}</p>
+          <h1 className="text-heading mb-4 text-3xl font-display text-ink-900 dark:text-ink-100 lg:text-4xl">
             {t("explore.title")}
           </h1>
-          <p className="text-lg text-ink-500 dark:text-ink-400 max-w-2xl">
+          <p className="text-lg text-ink-500 dark:text-ink-400">
             {t("explore.subtitle")}
           </p>
         </header>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {ITEMS.map((item) => {
-            const Icon = item.icon;
-            return (
-              <Link
-                key={item.id}
-                to="/knowledge"
-                className="card p-6 hover:border-accent-300 dark:hover:border-accent-500 transition-colors"
-              >
-                <div className="w-10 h-10 shrink-0 rounded-xl bg-accent-50 dark:bg-accent-900/20 text-accent-600 dark:text-accent-400 flex items-center justify-center mb-4">
-                  <Icon className="w-5 h-5" aria-hidden="true" />
-                </div>
-                <h3 className="text-heading text-base font-display text-ink-900 dark:text-ink-100 mb-2">
-                  {t(item.titleKey)}
-                </h3>
-                <p className="text-sm text-ink-500 dark:text-ink-400">
-                  {t(item.descKey)}
-                </p>
-              </Link>
-            );
-          })}
-        </div>
+
+        <FilterBar
+          search={search}
+          onSearchChange={setSearch}
+          searchLabel={t("explore.searchPlaceholder")}
+          searchPlaceholder={t("explore.searchPlaceholder")}
+          options={categoryOptions}
+          active={category}
+          onCategoryChange={setCategory}
+          groupLabel={t("explore.filter.category")}
+          resultCount={filtered.length}
+          resultNoun={resultNoun}
+          foundLabel={t("explore.found")}
+          onReset={resetFilters}
+          resetLabel={t("explore.clearFilters")}
+        />
+
+        {filtered.length > 0 ? (
+          <div
+            id="explore-results"
+            aria-label={t("explore.title")}
+            className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+          >
+            {filtered.map((item) => (
+              <VisualizationCard key={item.id} item={item} />
+            ))}
+          </div>
+        ) : (
+          <EmptyPanel
+            title={t("explore.empty")}
+            description={t("explore.emptyDesc")}
+            actionLabel={t("explore.clearFilters")}
+            onAction={resetFilters}
+          />
+        )}
       </div>
     </section>
   );

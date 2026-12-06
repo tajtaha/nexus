@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from "react";
-import { Atom, Zap, Droplets } from "lucide-react";
+import { Atom, Droplets, Waves, Zap } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import LabCard from "@/components/labs/LabCard";
 import { LabsFilters } from "@/components/labs/LabsFilters";
@@ -9,10 +9,9 @@ const LABS = [
     id: "projectile",
     icon: Atom,
     titleKey: "labs.projectile.title",
-    disciplineKey: "physics",
-    disciplineValue: "Physics",
+    disciplineKey: "labs.discipline.physics",
+    disciplineValue: "physics",
     difficultyKey: "beginner",
-    difficultyValue: "Beginner",
     descKey: "labs.projectile.desc",
     href: "/labs/projectile-motion",
   },
@@ -20,21 +19,19 @@ const LABS = [
     id: "electric",
     icon: Zap,
     titleKey: "labs.electric.title",
-    disciplineKey: "physics",
-    disciplineValue: "Physics",
+    disciplineKey: "labs.discipline.physics",
+    disciplineValue: "physics",
     difficultyKey: "intermediate",
-    difficultyValue: "Intermediate",
     descKey: "labs.electric.desc",
     href: "/labs/electric-fields",
   },
   {
     id: "wave",
-    icon: Zap,
+    icon: Waves,
     titleKey: "labs.wave.title",
-    disciplineKey: "physics",
-    disciplineValue: "Physics",
+    disciplineKey: "labs.discipline.physics",
+    disciplineValue: "physics",
     difficultyKey: "intermediate",
-    difficultyValue: "Intermediate",
     descKey: "labs.wave.desc",
     href: "/labs/wave-interference",
   },
@@ -42,10 +39,9 @@ const LABS = [
     id: "ph",
     icon: Droplets,
     titleKey: "labs.ph.title",
-    disciplineKey: "chemistry",
-    disciplineValue: "Chemistry",
+    disciplineKey: "labs.discipline.chemistry",
+    disciplineValue: "chemistry",
     difficultyKey: "beginner",
-    difficultyValue: "Beginner",
     descKey: "labs.ph.desc",
     href: "/labs/ph-explorer",
   },
@@ -66,11 +62,13 @@ const DIFFICULTIES = [
 export default function LabsPage() {
   const { t } = useI18n();
   const [selectedDisciplines, setSelectedDisciplines] = useState<string[]>([]);
-  const [difficulty, setDifficulty] = useState<string | "all">("all");
+  const [difficulty, setDifficulty] = useState("all");
 
   const toggleDiscipline = useCallback((slug: string) => {
-    setSelectedDisciplines((prev) =>
-      prev.includes(slug) ? prev.filter((d) => d !== slug) : [...prev, slug]
+    setSelectedDisciplines((previous) =>
+      previous.includes(slug)
+        ? previous.filter((item) => item !== slug)
+        : [...previous, slug],
     );
   }, []);
 
@@ -83,24 +81,21 @@ export default function LabsPage() {
     return LABS.filter((lab) => {
       const matchesDiscipline =
         selectedDisciplines.length === 0 ||
-        selectedDisciplines.includes(lab.disciplineKey);
+        selectedDisciplines.includes(lab.disciplineValue);
       const matchesDifficulty =
-        difficulty === "all" ||
-        (difficulty === "beginner" && lab.difficultyKey === "beginner") ||
-        (difficulty === "intermediate" && lab.difficultyKey === "intermediate") ||
-        (difficulty === "advanced" && lab.difficultyKey === "advanced");
+        difficulty === "all" || lab.difficultyKey === difficulty;
       return matchesDiscipline && matchesDifficulty;
     });
   }, [selectedDisciplines, difficulty]);
 
   return (
-    <section className="py-20 lg:py-32" id="main-content">
+    <section className="py-20 lg:py-32">
       <div className="container-nexus">
         <header className="mb-10">
-          <h1 className="text-heading text-3xl lg:text-4xl font-display text-ink-900 dark:text-ink-100 mb-4">
+          <h1 className="text-heading mb-4 text-3xl font-display text-ink-900 dark:text-ink-100 lg:text-4xl">
             {t("labs.title")}
           </h1>
-          <p className="text-lg text-ink-500 dark:text-ink-400 max-w-2xl">
+          <p className="max-w-2xl text-lg text-ink-500 dark:text-ink-400">
             {t("labs.subtitle")}
           </p>
         </header>
@@ -111,6 +106,7 @@ export default function LabsPage() {
           selectedDisciplines={selectedDisciplines}
           difficulty={difficulty}
           onToggleDiscipline={toggleDiscipline}
+          onClearDisciplines={() => setSelectedDisciplines([])}
           onSetDifficulty={setDifficulty}
           onReset={resetFilters}
         />
@@ -118,16 +114,19 @@ export default function LabsPage() {
         <div
           id="labs-results"
           aria-label={t("labs.results")}
-          className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"
+          className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
         >
           {filtered.map((lab) => (
             <LabCard key={lab.id} {...lab} />
           ))}
           {filtered.length === 0 && (
-            <div className="col-span-full card p-10 text-center">
-              <p className="text-ink-500 dark:text-ink-400">
+            <div className="card col-span-full p-10 text-center">
+              <p className="mb-5 text-ink-500 dark:text-ink-400">
                 {t("labs.noResults")}
               </p>
+              <button type="button" onClick={resetFilters} className="btn-secondary">
+                {t("labs.filter.clear")}
+              </button>
             </div>
           )}
         </div>
